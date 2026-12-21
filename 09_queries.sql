@@ -29,28 +29,18 @@ ORDER BY s.student_id;
 
 -- Q3. Events with zero non-cancelled registrations
 -- Result: E05, E07, E10
-SELECT e.event_id,
-       e.title,
-       e.division
-FROM event AS e
-WHERE NOT EXISTS (
-        SELECT 1
-        FROM registration AS r
-        WHERE r.event_id = e.event_id
-          AND r.status = 'registered'
-      )
+SELECT e.event_id, e.title, e.division
+FROM event e
+WHERE e.event_id NOT IN (SELECT event_id FROM registration WHERE status = 'registered')
 ORDER BY e.event_id;
 
 -- Q4. Events with more than three non-cancelled registrations
 -- Result: E01 (7), E02 (5), E03 (6), E04 (4), E08 (6), E09 (7)
-SELECT e.event_id,
-       e.title,
-       COUNT(*) AS active_registrations
-FROM event AS e
-JOIN registration AS r ON r.event_id = e.event_id
+SELECT e.event_id, e.title, COUNT(r.status) AS active_registrations
+FROM event e JOIN registration r ON r.event_id = e.event_id
 WHERE r.status = 'registered'
 GROUP BY e.event_id, e.title
-HAVING COUNT(*) > 3
+HAVING COUNT(r.status) > 3
 ORDER BY e.event_id;
 
 -- Q5. Students registered for at least one event of a given organizer (@organizer_id)
@@ -92,15 +82,11 @@ WHERE active_registrations > (SELECT AVG(active_registrations) FROM student_coun
 ORDER BY active_registrations DESC, student_id;
 
 -- Q7. Distinct active students per division, including divisions with zero
--- Result: novice 11, open 12, advanced 0
-SELECT e.division,
-       COUNT(DISTINCT r.student_id) AS active_students
-FROM event AS e
-LEFT JOIN registration AS r
-       ON r.event_id = e.event_id
-      AND r.status = 'registered'
+-- Result: advanced 0, novice 11, open 12
+SELECT e.division, COUNT(DISTINCT r.student_id) AS active_students
+FROM event e LEFT JOIN (SELECT * FROM registration WHERE status = 'registered') r ON r.event_id = e.event_id
 GROUP BY e.division
-ORDER BY FIELD(e.division, 'novice', 'open', 'advanced');
+ORDER BY e.division;
 
 -- Q8. Transaction: cancel a registration, keep the record, then roll back
 -- Result: S02/E06 becomes 'cancelled' inside the transaction (E06: 2/3 active),
@@ -150,21 +136,12 @@ ORDER BY r.student_id;
 
 -- C1. Events with a bigger capacity than their venue's seat_capacity
 -- Result: 0 rows
-SELECT e.event_id,
-       e.capacity,
-       v.venue_id,
-       v.seat_capacity
-FROM event AS e
-JOIN venue AS v ON v.venue_id = e.venue_id
+SELECT e.event_id, e.capacity, v.venue_id, v.seat_capacity
+FROM event e JOIN venue v ON e.venue_id = v.venue_id
 WHERE e.capacity > v.seat_capacity;
 
 -- C2. Two events at the same venue whose times overlap
 -- Result: 0 rows
-SELECT a.event_id AS event_a,
-       b.event_id AS event_b,
-       a.venue_id
-FROM event AS a
-JOIN event AS b ON b.venue_id = a.venue_id
-               AND a.event_id < b.event_id
-WHERE a.start_time < b.end_time
-  AND b.start_time < a.end_time;
+SELECT a.event_id AS event_a, b.event_id AS event_b, a.venue_id
+FROM event a JOIN event b ON a.venue_id = b.venue_id
+WHERE a.event_id < b.event_id AND a.start_time < b.end_time AND b.start_time < a.end_time;
