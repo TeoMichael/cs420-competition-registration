@@ -145,3 +145,26 @@ SELECT 'after rollback' AS phase, r.student_id, r.event_id, r.reg_time, r.status
 FROM registration AS r
 WHERE r.event_id = 'E06'
 ORDER BY r.student_id;
+
+-- Checks for the 2 event rules a CHECK can't do
+
+-- C1. Events with a bigger capacity than their venue's seat_capacity
+-- Result: 0 rows
+SELECT e.event_id,
+       e.capacity,
+       v.venue_id,
+       v.seat_capacity
+FROM event AS e
+JOIN venue AS v ON v.venue_id = e.venue_id
+WHERE e.capacity > v.seat_capacity;
+
+-- C2. Two events at the same venue whose times overlap
+-- Result: 0 rows
+SELECT a.event_id AS event_a,
+       b.event_id AS event_b,
+       a.venue_id
+FROM event AS a
+JOIN event AS b ON b.venue_id = a.venue_id
+               AND a.event_id < b.event_id
+WHERE a.start_time < b.end_time
+  AND b.start_time < a.end_time;

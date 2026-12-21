@@ -34,7 +34,7 @@ CREATE TABLE venue (
     CONSTRAINT chk_venue_capacity CHECK (seat_capacity > 0)
 ) ENGINE = InnoDB;
 
--- event: one contest offering, 1 organizer + 1 venue
+-- event table
 CREATE TABLE event (
     event_id      VARCHAR(10)  NOT NULL,
     title         VARCHAR(100) NOT NULL,
@@ -55,6 +55,10 @@ CREATE TABLE event (
         REFERENCES venue (venue_id)
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE = InnoDB;
+
+-- not done by a CHECK (a CHECK can only see its own row):
+-- 1. capacity <= venue.seat_capacity (needs the venue table)
+-- 2. two events at the same venue can't overlap in time (needs other event rows)
 
 -- registration: student <-> event, cancel = UPDATE status (record kept)
 CREATE TABLE registration (
