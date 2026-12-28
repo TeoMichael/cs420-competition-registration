@@ -42,9 +42,11 @@ CREATE TABLE event (
     CONSTRAINT chk_event_capacity CHECK (capacity > 0),
     CONSTRAINT chk_event_division CHECK (division IN ('novice', 'open', 'advanced')),
     CONSTRAINT fk_event_organizer FOREIGN KEY (organizer_id)
-        REFERENCES organizer (organizer_id) ON DELETE RESTRICT,
+        REFERENCES organizer (organizer_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_event_venue FOREIGN KEY (venue_id)
-        REFERENCES venue (venue_id) ON DELETE RESTRICT
+        REFERENCES venue (venue_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE = InnoDB;
 
 -- to cancel, UPDATE status to 'cancelled' and keep the row
@@ -56,9 +58,11 @@ CREATE TABLE registration (
     PRIMARY KEY (student_id, event_id),
     CONSTRAINT chk_registration_status CHECK (status IN ('registered', 'cancelled')),
     CONSTRAINT fk_registration_student FOREIGN KEY (student_id)
-        REFERENCES student (student_id) ON DELETE RESTRICT,
+        REFERENCES student (student_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_registration_event FOREIGN KEY (event_id)
-        REFERENCES event (event_id) ON DELETE RESTRICT
+        REFERENCES event (event_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE = InnoDB;
 
 -- a CHECK only sees its own row, so it can't enforce these 3 rules
