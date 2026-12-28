@@ -44,7 +44,7 @@ INSERT INTO student (student_id, name, email, dept_name) VALUES
 -- event (10)
 INSERT INTO event (event_id, title, start_time, end_time, capacity, division, organizer_id, venue_id) VALUES
 ('E01', 'Freshman Coding Quiz',             '2026-09-10 08:00:00', '2026-09-10 10:00:00',  30, 'novice',   'O01', 'V02'),
-('E02', 'Open Algorithm Contest',           '2026-09-17 13:00:00', '2026-09-17 17:00:00',  40, 'open',     'O01', 'V02'),
+('E02', 'Open Algorithm Contest',           '2026-09-10 10:00:00', '2026-09-10 14:00:00',  40, 'open',     'O01', 'V02'),
 ('E03', 'Business Case Challenge',          '2026-09-20 08:00:00', '2026-09-20 12:00:00', 100, 'open',     'O02', 'V01'),
 ('E04', 'Math Quiz for Beginners',          '2026-09-24 09:00:00', '2026-09-24 11:00:00',  30, 'novice',   'O03', 'V03'),
 ('E05', 'Advanced Data Structures Contest', '2026-10-01 13:00:00', '2026-10-01 17:00:00',  10, 'advanced', 'O01', 'V04'),
@@ -52,7 +52,7 @@ INSERT INTO event (event_id, title, start_time, end_time, capacity, division, or
 ('E07', 'Advanced Calculus Challenge',      '2026-10-08 08:00:00', '2026-10-08 11:00:00',  20, 'advanced', 'O03', 'V03'),
 ('E08', 'Startup Pitch Case',               '2026-10-15 13:00:00', '2026-10-15 17:00:00', 150, 'open',     'O02', 'V01'),
 ('E09', 'Spelling Bee for Beginners',       '2026-10-20 09:00:00', '2026-10-20 11:00:00',  25, 'novice',   'O04', 'V03'),
-('E10', 'Advanced Marketing Case',          '2026-11-02 08:00:00', '2026-11-02 12:00:00', 120, 'advanced', 'O02', 'V01');
+('E10', 'Advanced Marketing Case',          '2026-09-01 08:00:00', '2026-09-01 12:00:00', 120, 'advanced', 'O02', 'V01');
 
 -- registration (46: 38 registered, 8 cancelled)
 INSERT INTO registration (student_id, event_id, reg_time, status) VALUES
