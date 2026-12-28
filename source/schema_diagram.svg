@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 610 345' width='610' height='345'><rect x='0' y='0' width='610' height='345' fill='white'/><defs><marker id='a' markerWidth='12' markerHeight='10' refX='11' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,0 L12,5 L0,10 z' fill='black'/></marker></defs>
+<rect x='20' y='75' width='130' height='109' fill='white' stroke='black'/>
+<line x1='20' y1='101' x2='150' y2='101' stroke='black'/>
+<text x='85.0' y='93' font-family='Times New Roman' font-size='15' text-anchor='middle' font-weight='bold'>registration</text>
+<text x='29' y='119' font-family='Times New Roman' font-size='14' text-decoration='underline'>student_id</text>
+<text x='29' y='138' font-family='Times New Roman' font-size='14' text-decoration='underline'>event_id</text>
+<text x='29' y='157' font-family='Times New Roman' font-size='14' >reg_time</text>
+<text x='29' y='176' font-family='Times New Roman' font-size='14' >status</text>
+<rect x='230' y='10' width='130' height='109' fill='white' stroke='black'/>
+<line x1='230' y1='36' x2='360' y2='36' stroke='black'/>
+<text x='295.0' y='28' font-family='Times New Roman' font-size='15' text-anchor='middle' font-weight='bold'>student</text>
+<text x='239' y='54' font-family='Times New Roman' font-size='14' text-decoration='underline'>student_id</text>
+<text x='239' y='73' font-family='Times New Roman' font-size='14' >name</text>
+<text x='239' y='92' font-family='Times New Roman' font-size='14' >email</text>
+<text x='239' y='111' font-family='Times New Roman' font-size='14' >dept_name</text>
+<rect x='230' y='145' width='130' height='185' fill='white' stroke='black'/>
+<line x1='230' y1='171' x2='360' y2='171' stroke='black'/>
+<text x='295.0' y='163' font-family='Times New Roman' font-size='15' text-anchor='middle' font-weight='bold'>event</text>
+<text x='239' y='189' font-family='Times New Roman' font-size='14' text-decoration='underline'>event_id</text>
+<text x='239' y='208' font-family='Times New Roman' font-size='14' >title</text>
+<text x='239' y='227' font-family='Times New Roman' font-size='14' >start_time</text>
+<text x='239' y='246' font-family='Times New Roman' font-size='14' >end_time</text>
+<text x='239' y='265' font-family='Times New Roman' font-size='14' >capacity</text>
+<text x='239' y='284' font-family='Times New Roman' font-size='14' >division</text>
+<text x='239' y='303' font-family='Times New Roman' font-size='14' >organizer_id</text>
+<text x='239' y='322' font-family='Times New Roman' font-size='14' >venue_id</text>
+<rect x='450' y='120' width='140' height='90' fill='white' stroke='black'/>
+<line x1='450' y1='146' x2='590' y2='146' stroke='black'/>
+<text x='520.0' y='138' font-family='Times New Roman' font-size='15' text-anchor='middle' font-weight='bold'>organizer</text>
+<text x='459' y='164' font-family='Times New Roman' font-size='14' text-decoration='underline'>organizer_id</text>
+<text x='459' y='183' font-family='Times New Roman' font-size='14' >name</text>
+<text x='459' y='202' font-family='Times New Roman' font-size='14' >phone</text>
+<rect x='450' y='235' width='140' height='90' fill='white' stroke='black'/>
+<line x1='450' y1='261' x2='590' y2='261' stroke='black'/>
+<text x='520.0' y='253' font-family='Times New Roman' font-size='15' text-anchor='middle' font-weight='bold'>venue</text>
+<text x='459' y='279' font-family='Times New Roman' font-size='14' text-decoration='underline'>venue_id</text>
+<text x='459' y='298' font-family='Times New Roman' font-size='14' >name</text>
+<text x='459' y='317' font-family='Times New Roman' font-size='14' >seat_capacity</text>
+<path d='M150,114 H190 V49 H230' fill='none' stroke='black' marker-end='url(#a)'/>
+<path d='M150,133 H190 V184 H230' fill='none' stroke='black' marker-end='url(#a)'/>
+<path d='M360,298 H395 V159 H450' fill='none' stroke='black' marker-end='url(#a)'/>
+<path d='M360,317 H415 V274 H450' fill='none' stroke='black' marker-end='url(#a)'/></svg>
