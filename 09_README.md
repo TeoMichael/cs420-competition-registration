@@ -66,13 +66,23 @@ Seed data: 22 students, 4 organizers, 4 venues, 10 events (all three divisions),
 
 ## AI assistance
 
-- **Tool:** Claude (Anthropic), used through claude.ai.
-- **Used for:** discussing the overall design (ER diagram and relational schema), drafting the SQL scripts, explaining how to handle cancelled registrations and venue time conflicts, and drafting this README and the design report.
-- **Main prompts (translated from Vietnamese):**
-  - "Draw a diagram of the whole project so I can see the idea and overall structure, correct and complete for the assignment requirements."
-  - "Remove the unnecessary parts; if you add anything, give me a short explanation."
-  - "How do we compare whether two events overlap, with and without end_time?"
-  - "Continue with schema.sql."
-  - "How do we exclude cancelled registrations when counting against capacity?"
-  - "Check what we need to submit, what is missing and how to submit."
-- **Verification:** every script was run by the team on MySQL 8.0 in the order above. The results of Q1–Q8 were checked by hand against the seed data, and the constraints were tested with invalid inserts (duplicate email, capacity 0, end before start, wrong division or status, unknown organizer, duplicate registration, deleting a student who has registrations). All were rejected as expected.
+**Tool:** Claude (Anthropic), used through claude.ai.
+
+**What the AI helped with**
+- **Seed data (main use):** generating the sample data in `09_seed.sql` so that it covers every case the assignment asks for (events with no registrations, unregistered students, cancelled registrations, an event at full capacity).
+- **The `end_time` idea:** suggesting an `end_time` attribute for `event` so that a time conflict between two events at the same venue can be defined (`a.start_time < b.end_time AND b.start_time < a.end_time`).
+- **Drafts:** first drafts of the schema script, the ER and schema diagrams, this README and the design report. The team reviewed and edited these drafts.
+
+**What the team did**
+- Chose the final design: kept the simplest schema of five relations and removed extra ideas suggested during discussion (a department table, a contest type, a cancellation timestamp).
+- Wrote the required queries Q1–Q8 (responsibilities above) and rewrote Q3, Q4, Q7 and the rule checks C1, C2.
+- Ran every script on MySQL 8.0 in the order above, checked the results of Q1–Q8 by hand against the seed data, and tested the constraints with invalid inserts (duplicate email, capacity 0, end before start, wrong division or status, unknown organizer, duplicate registration, deleting a student who has registrations). All were rejected as expected.
+- The team is responsible for all submitted work and can explain how each part works.
+
+**Main prompts (translated from Vietnamese)**
+- "Draw a diagram of the whole project so I can see the idea and overall structure, correct and complete for the assignment requirements."
+- "Remove the unnecessary parts; if you add anything, give me a short explanation."
+- "How do we compare whether two events overlap, with and without end_time?"
+- "Generate seed data that meets the assignment's requirements."
+- "Continue with schema.sql."
+- "Check what we need to submit, what is missing and how to submit."
