@@ -42,12 +42,4 @@
 <text x='550.0' y='333' font-family='Times New Roman' font-size='15' text-anchor='middle' font-weight='bold'>venue</text>
 <text x='501' y='359' font-family='Times New Roman' font-size='14' text-decoration='underline'>venue_id</text>
 <text x='501' y='378' font-family='Times New Roman' font-size='14' >name</text>
-<text x='501' y='397' font-family='Times New Roman' font-size='14' >seat_capacity</text>
-<text x='20' y='254' font-family='Times New Roman' font-size='13' >Underlined: primary key</text>
-<text x='20' y='272' font-family='Times New Roman' font-size='13' >Arrow: one. Line without an arrow: many</text>
-<text x='20' y='290' font-family='Times New Roman' font-size='13' >Double line: every event must take part</text>
-<text x='20' y='308' font-family='Times New Roman' font-size='13' >Single line: taking part is optional</text>
-<text x='20' y='326' font-family='Times New Roman' font-size='13' >Dashed line: attributes of the relationship</text>
-<text x='20' y='353' font-family='Times New Roman' font-size='13' >email is also unique</text>
-<text x='20' y='371' font-family='Times New Roman' font-size='13' >division is novice, open or advanced</text>
-<text x='20' y='389' font-family='Times New Roman' font-size='13' >status is registered or cancelled</text></svg>
+<text x='501' y='397' font-family='Times New Roman' font-size='14' >seat_capacity</text></svg>

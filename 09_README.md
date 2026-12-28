@@ -30,11 +30,11 @@ In MySQL Workbench, open each file in the same order and run all of it.
 
 ## Design assumptions
 
-1. Each contest is one event, so `division` is a column in `event`.
-2. A department is only a name in the assignment, so it is a column in `student` and not a table.
+1. Each contest is one event so `division` is a column in `event`.
+2. A department is only a name in the assignment so it is a column in `student` and not a table.
 3. We added `end_time` to `event`. Without it we can't tell if two events at the same venue overlap.
 4. A registration is active when its `status` is `registered`. Only active registrations count towards an event's capacity, and Q5 only lists active ones.
-5. A student who cancels can't register for the same event again. There is only one record for each student and event, so registering again would overwrite the cancelled one.
+5. A student who cancels can't register for the same event again. There is only one record for each student and event so registering again would overwrite the cancelled one.
 
 ## AI assistance
 
