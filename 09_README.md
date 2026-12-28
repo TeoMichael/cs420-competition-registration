@@ -79,10 +79,11 @@ Seed data: 22 students, 4 organizers, 4 venues, 10 events (all three divisions),
 - Ran every script on MySQL 8.0 in the order above, checked the results of Q1–Q8 by hand against the seed data, and tested the constraints with invalid inserts (duplicate email, capacity 0, end before start, wrong division or status, unknown organizer, duplicate registration, deleting a student who has registrations). All were rejected as expected.
 - The team is responsible for all submitted work and can explain how each part works.
 
-**Main prompts (translated from Vietnamese, some paraphrased)**
-- "Draw a diagram of the whole project so I can see the idea and overall structure, correct and complete for the assignment requirements."
-- "Remove the unnecessary parts; if you add anything, give me a short explanation."
-- "How do we compare whether two events overlap, with and without end_time?"
-- "Generate seed data that meets the assignment's requirements."
-- "Continue with schema.sql."
-- "Check what we need to submit, what is missing and how to submit."
+**Key prompts (paraphrased from Vietnamese)**
+1. "Based on the assignment requirements, propose an ER diagram and a relational schema for the competition registration system, keeping the design as simple as possible."
+2. "Explain how to detect a time conflict between two events at the same venue, with and without an `end_time` attribute."
+3. "Write the MySQL 8.0 schema script with primary keys, named foreign keys, UNIQUE, NOT NULL and CHECK constraints."
+4. "Generate reproducible seed data that meets the minimum counts and includes events with no registrations, unregistered students, cancelled registrations and an event at full capacity."
+5. "Draft the required queries Q1–Q8 with their expected results on the seed data."
+6. "Explain how cancelled registrations are excluded when counting registrations against event capacity."
+7. "Draft the README and the design report from the final schema, seed data and queries."
