@@ -10,7 +10,7 @@ CS420 Introduction to Database Systems, Thursday class
 | Trần Thành Đạt | 1695358 | event | Q3, Q4, Q7 |
 | Trần Công Khanh (leader) | 1695318 | registration, student | Q2, Q6, Q8 |
 
-We worked on the ER diagram, the sample data and the report together.
+We worked on the ER diagram design, schema diagram implementation, the sample data, queries and the report together.
 
 ## MySQL version
 
@@ -38,30 +38,26 @@ In MySQL Workbench, open each file in the same order and run all of it.
 
 ## AI assistance
 
-We used Claude (Anthropic): claude.ai (Trí) and Claude Code (Đạt).
-
 What we used it for:
 
-- the sample data (the main use), the idea of `end_time`, and the first draft of the other files
-- rewriting Q3, Q4, Q7 and the checks C1 and C2
-- reviewing the whole project against the assignment, then simplifying the SQL, redrawing the diagrams and rewriting the report and this README
+- first draft of the schema diagram and ER diagram (brainstorm phase)
+- `end_time` idea recommendation 
+- the sample data (the main use)
+- the checks C1 and C2
+- the final formatting of our report (formatting of the report's structure and our wording)
+- reviewing the whole project against the assignment to make sure we meet all requirements
+- this README
 
-We chose the final design. We removed extra parts that Claude suggested: a department table, a contest type and a cancellation time.
+Main prompts:
 
-Main prompts in claude.ai (translated from Vietnamese, some paraphrased):
-
-- "Draw a diagram of the whole project so I can see the idea and overall structure, correct and complete for the assignment requirements."
-- "Remove the unnecessary parts; if you add anything, give me a short explanation."
-- "How do we compare whether two events overlap, with and without end_time?"
-- "Generate seed data that meets the assignment's requirements."
-- "Continue with schema.sql."
+- "Read the full context of the group project, based on what we discussed please draw us your recommended draft of the ER diagram and schema diagram."
+- "How do we compare whether two events overlap with and without end_time?"
+- "Generate seed data that meets the assignment's requirements and all of our special cases."
+- "Please write me your recc C1 and C2 so it's clearer."
 - "How do we exclude cancelled registrations when counting against capacity?"
 - "Check what we need to submit, what is missing and how to submit."
-
-Main prompts in Claude Code (shortened):
-
 - "Fully review the whole project. Compare it with the requirement sheet and find anything missing or too complicated."
-- "Fix anything that needs fixing. Keep only what's needed and make it as simple as you can, so we understand it when we study for the final."
-- "Format the report simply and use simpler words."
+- "Review the report so far, please restructure our report and make our wordings simpler/easy to understand."
+- "Push everything up as a PR, write me the README as well thanks."
 
 We ran the three scripts from the start and compared each result with the comment above its query. We also tried wrong inserts, such as a repeated email, capacity 0, an unknown organizer and a second registration for the same event. MySQL rejected all of them.
