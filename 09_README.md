@@ -79,7 +79,7 @@ Seed data: 22 students, 4 organizers, 4 venues, 10 events (all three divisions),
 - Ran every script on MySQL 8.0 in the order above, checked the results of Q1–Q8 by hand against the seed data, and tested the constraints with invalid inserts (duplicate email, capacity 0, end before start, wrong division or status, unknown organizer, duplicate registration, deleting a student who has registrations). All were rejected as expected.
 - The team is responsible for all submitted work and can explain how each part works.
 
-**Main prompts (translated from Vietnamese)**
+**Main prompts (translated from Vietnamese, some paraphrased)**
 - "Draw a diagram of the whole project so I can see the idea and overall structure, correct and complete for the assignment requirements."
 - "Remove the unnecessary parts; if you add anything, give me a short explanation."
 - "How do we compare whether two events overlap, with and without end_time?"
