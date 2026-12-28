@@ -71,11 +71,11 @@ Seed data: 22 students, 4 organizers, 4 venues, 10 events (all three divisions),
 **What the AI helped with**
 - **Seed data (main use):** generating the sample data in `09_seed.sql` so that it covers every case the assignment asks for (events with no registrations, unregistered students, cancelled registrations, an event at full capacity).
 - **The `end_time` idea:** suggesting an `end_time` attribute for `event` so that a time conflict between two events at the same venue can be defined (`a.start_time < b.end_time AND b.start_time < a.end_time`).
-- **Drafts:** first drafts of the schema script, the ER and schema diagrams, this README and the design report. The team reviewed and edited these drafts.
+- **Drafts:** first drafts of the schema script, the required queries Q1–Q8, the ER and schema diagrams, this README and the design report. The team reviewed and edited these drafts.
 
 **What the team did**
 - Chose the final design: kept the simplest schema of five relations and removed extra ideas suggested during discussion (a department table, a contest type, a cancellation timestamp).
-- Wrote the required queries Q1–Q8 (responsibilities above) and rewrote Q3, Q4, Q7 and the rule checks C1, C2.
+- Reviewed the query drafts, each member taking the queries listed in the responsibilities above, and rewrote Q3, Q4, Q7 and the rule checks C1, C2.
 - Ran every script on MySQL 8.0 in the order above, checked the results of Q1–Q8 by hand against the seed data, and tested the constraints with invalid inserts (duplicate email, capacity 0, end before start, wrong division or status, unknown organizer, duplicate registration, deleting a student who has registrations). All were rejected as expected.
 - The team is responsible for all submitted work and can explain how each part works.
 
