@@ -2,35 +2,41 @@
 
 USE competition_db;
 
--- active = status is 'registered'
+-- non-cancelled means status = 'registered' because the only other value is 'cancelled'
 
--- Q1. All events with organizer, venue and division, ordered by start time
+-- Q1. All events with organizer and venue names and their division, ordered by start time.
 -- Result: 10 rows, E10 first, then E01 to E09
+-- 2 JOINs bring in the organizer name & venue name
+-- E10 is first because it starts on 2026-09-01, before all the others
 SELECT e.event_id, e.title, e.start_time, e.division, o.name AS organizer_name, v.name AS venue_name
 FROM event e
 JOIN organizer o ON o.organizer_id = e.organizer_id
 JOIN venue v ON v.venue_id = e.venue_id
 ORDER BY e.start_time;
 
--- Q2. Number of active registrations for each student, including zero
--- Result: 22 rows. S01 has 5. S07, S11, S20, S21 and S22 have 0
--- (S07 and S11 only have cancelled ones)
+-- Q2. Each student with the number of non-cancelled registrations, including students with zero.
+-- Result: 22 rows. S01 has 5. S07, S11, S20, S21 & S22 have 0
+-- LEFT JOIN keeps students with no registrations -> they show 0
+-- S07 & S11 only have cancelled rows -> also 0
 SELECT s.student_id, s.name, COUNT(r.event_id) AS active_registrations
 FROM student s
 LEFT JOIN registration r ON r.student_id = s.student_id AND r.status = 'registered'
 GROUP BY s.student_id, s.name
 ORDER BY s.student_id;
 
--- Q3. Events with zero active registrations
--- Result: E05, E07, E10 (E07 only has cancelled ones)
+-- Q3. Events with zero non-cancelled registrations.
+-- Result: E05, E07, E10
+-- NOT IN keeps events that have no 'registered' row
+-- E07 is in here because it only has cancelled ones
 SELECT e.event_id, e.title, e.division
 FROM event e
 WHERE e.event_id NOT IN (SELECT event_id FROM registration WHERE status = 'registered')
 ORDER BY e.event_id;
 
--- Q4. Events with more than three active registrations
+-- Q4. Events with more than three non-cancelled registrations (use GROUP BY/HAVING).
 -- Result: E01 (7), E02 (5), E03 (6), E04 (4), E08 (6), E09 (7)
--- (E06 has exactly 3, so it is not in the list)
+-- WHERE drops cancelled rows first, then HAVING keeps counts over 3
+-- E06 has exactly 3 -> not in the list
 SELECT e.event_id, e.title, COUNT(r.status) AS active_registrations
 FROM event e
 JOIN registration r ON r.event_id = e.event_id
@@ -39,9 +45,10 @@ GROUP BY e.event_id, e.title
 HAVING COUNT(r.status) > 3
 ORDER BY e.event_id;
 
--- Q5. Students registered for at least one event of organizer O01
+-- Q5. Students registered for at least one event organized by a specified organizer.
 -- Result: 10 students: S01, S02, S03, S04, S05, S06, S08, S09, S10, S16
--- (S07 and S11 cancelled, so they are not in the list)
+-- the specified organizer here is O01
+-- S07 & S11 only have cancelled rows -> not in the list
 SELECT DISTINCT s.student_id, s.name
 FROM student s
 JOIN registration r ON r.student_id = s.student_id
@@ -49,10 +56,11 @@ JOIN event e ON e.event_id = r.event_id
 WHERE r.status = 'registered' AND e.organizer_id = 'O01'
 ORDER BY s.student_id;
 
--- Q6. Students with more active registrations than the average student
--- average = active registrations / all students = 38 / 22 = 1.73
--- (all 22 students, so the ones with zero count too)
--- Result: 15 students. S01 has 5, S02, S03 and S05 have 3, the other 11 have 2
+-- Q6. Students whose number of non-cancelled registrations exceeds the average count per student
+-- (include zero-registration students in the average).
+-- Result: 15 students. S01 has 5. S02, S03 & S05 have 3. the other 11 have 2
+-- average = non-cancelled registrations / all students = 38 / 22 = 1.73
+-- all 22 students, so the ones with zero count too
 SELECT s.student_id, s.name, COUNT(r.event_id) AS active_registrations
 FROM student s
 LEFT JOIN registration r ON r.student_id = s.student_id AND r.status = 'registered'
@@ -61,17 +69,22 @@ HAVING COUNT(r.event_id) > (SELECT COUNT(*) FROM registration WHERE status = 're
                          / (SELECT COUNT(*) FROM student)
 ORDER BY active_registrations DESC, s.student_id;
 
--- Q7. Number of different students with an active registration in each division, including zero
+-- Q7. For each division represented in the data, list the number of distinct students with at
+-- least one non-cancelled entry in that division, including divisions with zero active entrants.
 -- Result: advanced 0, novice 11, open 12
+-- LEFT JOIN keeps divisions with nobody -> advanced shows 0
+-- DISTINCT counts each student once per division
 SELECT e.division, COUNT(DISTINCT r.student_id) AS active_students
 FROM event e
 LEFT JOIN registration r ON r.event_id = e.event_id AND r.status = 'registered'
 GROUP BY e.division
 ORDER BY e.division;
 
--- Q8. Cancel a registration, keep the row, then roll back
--- Result for S02 in E06: registered, then cancelled, then registered after the rollback
--- (E06 has 4 rows every time, so nothing is deleted)
+-- Q8. A transaction demonstrating a cancellation while retaining the registration record; show
+-- the resulting state and roll back the demonstration or run it against a disposable copy.
+-- Result: S02 in E06 is registered, then cancelled, then registered after the rollback
+-- the SELECTs show the state before, after the UPDATE & after ROLLBACK
+-- E06 has 4 rows every time -> nothing is deleted
 START TRANSACTION;
 
 SELECT student_id, event_id, status FROM registration WHERE event_id = 'E06' ORDER BY student_id;
@@ -127,7 +140,7 @@ FROM event a
 JOIN event b ON a.venue_id = b.venue_id
 WHERE a.event_id < b.event_id AND a.start_time < b.end_time AND b.start_time < a.end_time;
 
--- C3. Events with more active registrations than their capacity
+-- C3. Events with more non-cancelled registrations than their capacity
 -- Result: 0 rows (E06 is full with 3 out of 3, which is allowed)
 SELECT e.event_id, e.capacity, COUNT(r.status) AS active_registrations
 FROM event e
